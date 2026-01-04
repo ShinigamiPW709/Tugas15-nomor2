@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kalkulator Pembelian Semen</title>
+  </head>
+  <body>
+    <h1>Kalkulator Pembelian Semen</h1>
+
+    <label>Merk Semen: </label>
+    <input
+      type="text"
+      id="merkSemen"
+      placeholder="Masukkan merk semen"
+    /><br /><br />
+
+    <label>Harga per Sak (Rp): </label>
+    <input type="number" id="hargaPerSak" step="any" /><br /><br />
+
+    <label>Jumlah Pembelian (Sak): </label>
+    <input type="number" id="jumlahPembelian" step="1" min="1" /><br /><br />
+
+    <button onclick="hitungPembelian()">Hitung Total</button><br /><br />
+
+    <div id="hasilPembelian"></div>
+
+    <script>
+      function hitungPembelian() {
+        let merk = document.getElementById("merkSemen").value;
+        let hargaPerSak = parseFloat(
+          document.getElementById("hargaPerSak").value
+        );
+        let jumlah = parseInt(document.getElementById("jumlahPembelian").value);
+
+        if (!merk || isNaN(hargaPerSak) || isNaN(jumlah)) {
+          alert("Silakan lengkapi semua data!");
+          return;
+        }
+
+        let totalHarga = hargaPerSak * jumlah;
+        let diskon = 0;
+        let biayaPengiriman = 0;
+
+        // Cek diskon
+        if (jumlah < 10) {
+          biayaPengiriman = 5000;
+        } else if (jumlah >= 10) {
+          diskon = totalHarga * 0.05; // 5% diskon
+        }
+
+        let totalBiaya = totalHarga - diskon + biayaPengiriman;
+
+        let hasil = document.getElementById("hasilPembelian");
+        hasil.innerHTML = "<h2>Rincian Pembelian:</h2>";
+        hasil.innerHTML += "<p><strong>Merk Semen:</strong> " + merk + "</p>";
+        hasil.innerHTML +=
+          "<p><strong>Harga per Sak:</strong> Rp " +
+          hargaPerSak.toLocaleString("id-ID") +
+          "</p>";
+        hasil.innerHTML +=
+          "<p><strong>Jumlah Pembelian:</strong> " + jumlah + " Sak</p>";
+        hasil.innerHTML +=
+          "<p><strong>Subtotal:</strong> Rp " +
+          totalHarga.toLocaleString("id-ID") +
+          "</p>";
+
+        if (diskon > 0) {
+          hasil.innerHTML +=
+            "<p><strong>Diskon 5%:</strong> - Rp " +
+            diskon.toLocaleString("id-ID") +
+            "</p>";
+        }
+
+        if (biayaPengiriman > 0) {
+          hasil.innerHTML +=
+            "<p><strong>Biaya Pengiriman:</strong> + Rp " +
+            biayaPengiriman.toLocaleString("id-ID") +
+            "</p>";
+        }
+
+        hasil.innerHTML += "<hr>";
+        hasil.innerHTML +=
+          "<h3><strong>Total Biaya yang Harus Dibayar:</strong> Rp " +
+          totalBiaya.toLocaleString("id-ID") +
+          "</h3>";
+      }
+    </script>
+  </body>
+</html>
